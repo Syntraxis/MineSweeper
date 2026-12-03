@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Minefield — Minesweeper",
+  "short_name": "Minefield",
+  "description": "A thoughtful, customizable take on classic Minesweeper.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#11140f",
+  "theme_color": "#11140f",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

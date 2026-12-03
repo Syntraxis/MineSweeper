@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11140f" />
+    <meta name="description" content="A thoughtful, customizable take on classic Minesweeper. Play offline and keep your best times." />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Minefield — Minesweeper, made yours</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Minefield home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4v5m0 22v5M4 20h5m22 0h5M8.7 8.7l3.6 3.6m15.4 15.4 3.6 3.6m0-22.6-3.6 3.6m-15.4 15.4-3.6 3.6"/><circle cx="20" cy="20" r="10"/><circle class="brand-dot" cx="17" cy="17" r="2"/></svg></span>
+          <span class="brand-copy"><strong>minefield<span>.</span></strong><small>A classic, made yours</small></span>
+        </a>
+        <nav class="top-actions" aria-label="Game options">
+          <button class="quiet-button install-button" id="install-button" type="button"><span aria-hidden="true">↓</span> Install</button>
+          <button class="quiet-button" id="help-button" type="button"><span class="button-icon" aria-hidden="true">?</span><span>How to play</span></button>
+          <button class="icon-button" id="settings-button" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3.1 1.3v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3.1-1.3l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-1.3-3.1h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3.1l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3.1-1.3v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3.1 1.3l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 1.3 3.1h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3.1Z"/></svg></button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="welcome-row" aria-labelledby="page-title">
+          <div><p class="eyebrow"><span class="live-dot"></span> YOUR MINDFUL MINUTE</p><h1 id="page-title">Clear the field.</h1><p class="intro-copy">A little logic, a little luck. Take it one square at a time.</p></div>
+          <div class="status-pill" id="status-pill" aria-live="polite"><span class="status-symbol" aria-hidden="true">✦</span><span id="status-text">Ready when you are</span></div>
+        </section>
+
+        <div class="play-layout">
+          <section class="game-card" aria-label="Minesweeper game">
+            <div class="game-card-top">
+              <div class="level-picker" role="group" aria-label="Choose difficulty">
+                <button type="button" class="level-button is-active" data-level="beginner" aria-pressed="true">Beginner</button>
+                <button type="button" class="level-button" data-level="intermediate" aria-pressed="false">Intermediate</button>
+                <button type="button" class="level-button" data-level="expert" aria-pressed="false">Expert</button>
+                <button type="button" class="level-button custom-level-button" data-level="custom" aria-pressed="false">Custom <span aria-hidden="true">⌄</span></button>
+              </div>
+              <button class="new-game-button" id="new-game-button" type="button"><span aria-hidden="true">＋</span> New game</button>
+            </div>
+
+            <form id="custom-form" class="custom-form" hidden>
+              <label>Rows <input id="custom-rows" type="number" min="5" max="30" value="12" inputmode="numeric" /></label>
+              <label>Columns <input id="custom-cols" type="number" min="5" max="40" value="12" inputmode="numeric" /></label>
+              <label>Mines <input id="custom-mines" type="number" min="1" max="143" value="20" inputmode="numeric" /></label>
+              <button class="apply-custom-button" type="submit">Create field</button>
+              <span class="form-hint" id="custom-hint">Choose a field from 5 × 5 to 30 × 40.</span>
+            </form>
+
+            <div class="board-frame">
+              <div class="board-hud">
+                <div class="counter-block"><span class="counter-label">MINES LEFT</span><span class="digital-counter" id="mine-counter" aria-label="Mines remaining">010</span></div>
+                <button class="face-button" id="restart-button" type="button" aria-label="Restart this board" title="Restart this board"><span id="face-icon" aria-hidden="true">☺</span></button>
+                <div class="counter-block timer-block"><span class="counter-label">TIME</span><span class="digital-counter" id="timer-counter" aria-label="Elapsed time">000</span></div>
+              </div>
+              <div class="board-scroll" id="board-scroll">
+                <div class="board" id="board" role="grid" aria-label="Minesweeper board" tabindex="0"></div>
+              </div>
+              <div class="board-footer"><span class="board-caption" id="board-caption">9 × 9 field <span>·</span> 10 mines</span><button class="share-button" id="share-button" type="button" title="Share your result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Share result</button></div>
+            </div>
+            <div class="control-hint"><span class="hint-key">?</span><span id="control-hint-text">Click to reveal <span>·</span> right-click to flag <span>·</span> arrow keys to move</span></div>
+          </section>
+
+          <aside class="side-column" aria-label="Game information">
+            <section class="side-card level-card">
+              <div class="side-card-heading"><div><p class="eyebrow">FIELD NOTES</p><h2 id="level-title">Beginner</h2></div><span class="level-icon" id="level-icon" aria-hidden="true">▦</span></div>
+              <p class="level-description" id="level-description">A gentle place to start. Find your rhythm and trust the numbers.</p>
+              <div class="level-meta"><span><span class="meta-dot"></span><span id="level-size">9 × 9 squares</span></span><span><span class="meta-dot mine-dot"></span><span id="level-mine-count">10 mines</span></span></div>
+              <button class="text-button" id="difficulty-details-button" type="button">About this level <span aria-hidden="true">↗</span></button>
+            </section>
+
+            <section class="side-card stats-card">
+              <div class="side-card-heading stats-heading"><div><p class="eyebrow">YOUR TRACK RECORD</p><h2>Getting sharper.</h2></div><button id="all-stats-button" class="more-button" type="button" aria-label="View all statistics" title="View all statistics">···</button></div>
+              <div class="stats-level-tabs" role="group" aria-label="Statistics difficulty">
+                <button type="button" class="stats-tab is-active" data-stats="beginner" aria-pressed="true">Easy</button><button type="button" class="stats-tab" data-stats="intermediate" aria-pressed="false">Medium</button><button type="button" class="stats-tab" data-stats="expert" aria-pressed="false">Hard</button>
+              </div>
+              <div class="stats-numbers"><div><strong id="wins-stat">0</strong><span>WINS</span></div><div><strong id="win-rate-stat">—</strong><span>WIN RATE</span></div><div><strong id="best-stat">—</strong><span>BEST TIME</span></div></div>
+              <div class="win-progress"><div class="progress-top"><span>Fields cleared</span><span id="progress-text">0 / 0</span></div><div class="progress-track"><span id="progress-bar"></span></div></div>
+            </section>
+
+            <section class="side-card tip-card"><span class="tip-icon" aria-hidden="true">✳</span><div><p class="eyebrow">A QUICK TIP</p><p id="tip-text">A number tells you exactly how many mines touch that square.</p></div><button id="tip-button" type="button" aria-label="Show another tip" title="Show another tip">↻</button></section>
+          </aside>
+        </div>
+      </main>
+      <footer class="app-footer"><span>Made for curious minds <span class="footer-sparkle">✳</span></span><span><span class="offline-dot"></span> Works offline <span class="footer-separator">·</span> <button id="footer-settings-button" type="button">Personalize your game</button></span></footer>
+    </div>
+
+    <dialog class="app-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-form"><button class="dialog-close" aria-label="Close settings">×</button></form>
+      <div class="dialog-content"><p class="eyebrow">MAKE IT YOURS</p><h2 id="settings-title">Your settings</h2><p class="dialog-lede">Change how Minefield looks and feels. Your game stays right where it is.</p>
+        <fieldset class="theme-fieldset"><legend>Choose a theme</legend><div class="theme-grid">
+          <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="true"><span class="theme-preview preview-dark"><i></i><i></i><i></i><b>3</b></span><span><strong>Dark</strong><small>Easy on the eyes</small></span><span class="theme-check">✓</span></button>
+          <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false"><span class="theme-preview preview-light"><i></i><i></i><i></i><b>3</b></span><span><strong>Light</strong><small>Clean &amp; bright</small></span><span class="theme-check">✓</span></button>
+          <button class="theme-option" type="button" data-theme-choice="classic" aria-pressed="false"><span class="theme-preview preview-classic"><i></i><i></i><i></i><b>3</b></span><span><strong>Classic Windows</strong><small>A familiar favorite</small></span><span class="theme-check">✓</span></button>
+          <button class="theme-option" type="button" data-theme-choice="retro" aria-pressed="false"><span class="theme-preview preview-retro"><i></i><i></i><i></i><b>3</b></span><span><strong>Retro terminal</strong><small>Old-school pixels</small></span><span class="theme-check">✓</span></button>
+        </div></fieldset>
+        <div class="setting-row"><div><strong>Cell size</strong><span>Make the board easier to see</span></div><label class="range-wrap"><input id="cell-size" type="range" min="28" max="46" step="2" value="38" /><output id="cell-size-output" for="cell-size">38 px</output></label></div>
+        <div class="setting-row sound-setting"><div><strong>Sound effects</strong><span>Soft sounds for each move</span></div><label class="switch"><input id="sound-toggle" type="checkbox" /><span class="switch-track"></span><span class="sr-only">Enable sound effects</span></label></div>
+        <div class="setting-row"><div><strong>Flagging mode</strong><span>Choose how tapping a square works</span></div><button class="mode-toggle" id="flag-mode-toggle" type="button" aria-pressed="false">Reveal</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog compact-dialog" id="help-dialog" aria-labelledby="help-title"><form method="dialog" class="dialog-form"><button class="dialog-close" aria-label="Close help">×</button></form><div class="dialog-content"><p class="eyebrow">THE BASICS</p><h2 id="help-title">How to play</h2><p class="dialog-lede">Clear every safe square without uncovering a mine. The numbers are your clues.</p><div class="help-list"><div><span class="help-mark reveal-mark">1</span><p><strong>Reveal a square</strong><span>Click or tap to see what's underneath. Your first square is always safe.</span></p></div><div><span class="help-mark number-mark">3</span><p><strong>Read the numbers</strong><span>Each number shows how many mines touch that square, including diagonals.</span></p></div><div><span class="help-mark flag-mark">⚑</span><p><strong>Mark a mine</strong><span>Right-click, use two fingers, or switch on Flagging mode and tap.</span></p></div></div><div class="keyboard-note"><strong>Keyboard controls</strong><span>Arrow keys move · Enter or Space reveals · F flags · R starts a new board</span></div><button class="dialog-primary" id="got-it-button" type="button">Got it</button></div></dialog>
+
+    <dialog class="app-dialog compact-dialog" id="stats-dialog" aria-labelledby="stats-title"><form method="dialog" class="dialog-form"><button class="dialog-close" aria-label="Close statistics">×</button></form><div class="dialog-content"><p class="eyebrow">ALL YOUR FIELDS</p><h2 id="stats-title">Your statistics</h2><p class="dialog-lede">Every game played on this device, in one place.</p><div class="all-stats-table" id="all-stats-table"></div><button class="dialog-secondary" id="reset-stats-button" type="button">Clear all statistics</button></div></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
